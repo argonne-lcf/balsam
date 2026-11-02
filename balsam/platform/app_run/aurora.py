@@ -50,18 +50,6 @@ class AuroraRun(SubprocessAppRun):
         ]
         return " ".join(str(arg) for arg in args)
 
-    # FLAT tile -> COMPOSITE gpu.tile
-    converted = []
-    for binding in bindings:
-        tile = int(binding)
-
-        if not 0 <= tile < 12:
-            raise ValueError(f"Invalid FLAT binding: {binding}")
-
-        converted.append(f"{tile // 2}.{tile % 2}")
-
-    return converted
-
     # Overide default because aurora/sunspot does not use CUDA
     def _set_envs(self) -> None:
         envs = os.environ.copy()
