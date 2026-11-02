@@ -11,8 +11,6 @@ import psutil  # type: ignore
 from balsam.platform.compute_node import ComputeNode
 from balsam.site.launcher import NodeSpec
 
-from .aurora import _convert_gpu_bindings
-
 logger = logging.getLogger(__name__)
 
 
@@ -149,6 +147,30 @@ class SubprocessAppRun(AppRun):
                 fp.flush()
                 self._preamble_cache[self._preamble] = Path(fp.name).resolve()
         return f"source {self._preamble_cache[self._preamble]} && "
+
+    # Aurora specific routine necessary to set affinity in _set_envs() for serial mode
+    def _convert_gpu_bindings(bindings: list[str]) -> list[str]:
+        """Convert Aurora GPU bindings between FLAT and COMPOSITE notation."""
+        if not bindings:
+            return []
+
+        is_composite = ["." in binding for binding in bindings]
+        if any(is_composite) and not all(is_composite):
+            raise ValueError("Cannot mix FLAT and COMPOSITE bindings")
+
+        if all(is_composite):
+            # COMPOSITE gpu.tile -> FLAT tile
+            converted = []
+            for binding in bindings:
+                gpu, tile = map(int, binding.split("."))
+
+                if not 0 <= gpu < 6 or not 0 <= tile < 2:
+                    raise ValueError(f"Invalid COMPOSITE binding: {binding}")
+
+                converted.append(str(2 * gpu + tile))
+
+            return converted
+
 
     def _set_envs(self) -> None:
         envs = os.environ.copy()

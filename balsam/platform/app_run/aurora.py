@@ -2,28 +2,6 @@ import os
 
 from .app_run import SubprocessAppRun
 
-def _convert_gpu_bindings(bindings: list[str]) -> list[str]:
-    """Convert Aurora GPU bindings between FLAT and COMPOSITE notation."""
-    if not bindings:
-        return []
-
-    is_composite = ["." in binding for binding in bindings]
-    if any(is_composite) and not all(is_composite):
-        raise ValueError("Cannot mix FLAT and COMPOSITE bindings")
-
-    if all(is_composite):
-        # COMPOSITE gpu.tile -> FLAT tile
-        converted = []
-        for binding in bindings:
-            gpu, tile = map(int, binding.split("."))
-
-            if not 0 <= gpu < 6 or not 0 <= tile < 2:
-                raise ValueError(f"Invalid COMPOSITE binding: {binding}")
-
-            converted.append(str(2 * gpu + tile))
-
-        return converted
-
 class AuroraRun(SubprocessAppRun):
     """
     https://www.open-mpi.org/doc/v3.0/man1/mpiexec.1.php
