@@ -149,6 +149,7 @@ class SubprocessAppRun(AppRun):
         return f"source {self._preamble_cache[self._preamble]} && "
 
     # Aurora specific routine necessary to set affinity in _set_envs() for serial mode
+    @staticmethod
     def _convert_gpu_bindings(bindings: list[str]) -> list[str]:
         """Convert Aurora GPU bindings between FLAT and COMPOSITE notation."""
         if not bindings:
@@ -170,7 +171,14 @@ class SubprocessAppRun(AppRun):
                 converted.append(str(2 * gpu + tile))
 
             return converted
-
+        else:
+            # FLAT tile -> COMPOSITE gpu.tile
+            converted = []
+            for binding in bindings:
+                tile = int(binding)%2
+                gpu = int(binding)//2
+                converted.append(f"{gpu}.{tile}")
+            return converted
 
     def _set_envs(self) -> None:
         envs = os.environ.copy()
@@ -183,7 +191,7 @@ class SubprocessAppRun(AppRun):
                 gpu_hierarchy_type = envs["ZE_FLAT_DEVICE_HIERARCHY"]
                 selected_gpu_hierarchy_type = "COMPOSITE" if "." in gpu_ids[0] else "FLAT"
                 if gpu_hierarchy_type != selected_gpu_hierarchy_type:
-                    gpu_ids = _convert_gpu_bindings(gpu_ids)
+                    gpu_ids = self._convert_gpu_bindings(gpu_ids)
             envs["ZE_AFFINITY_MASK"] = ",".join(map(str, gpu_ids))
             envs["CUDA_DEVICE_ORDER"] = "PCI_BUS_ID"
             envs["CUDA_VISIBLE_DEVICES"] = ",".join(map(str, gpu_ids))
