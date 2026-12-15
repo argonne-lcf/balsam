@@ -4,7 +4,7 @@ import subprocess
 import tempfile
 from abc import ABC, abstractmethod
 from pathlib import Path
-from typing import IO, Dict, List, Optional, Union, cast
+from typing import IO, Dict, List, Optional, Type, Union, cast
 
 import psutil  # type: ignore
 
@@ -37,6 +37,10 @@ class AppRun(ABC):
     The API defines the spec of an App invocation and manages
     its lifecycle: start/poll/kill/tail_output, etc...
     """
+
+    # Node class whose cpu_ids describe a full compute node for this launcher.
+    # Platform subclasses override this; the base ComputeNode has no cpu_ids.
+    compute_node_cls: Type[ComputeNode] = ComputeNode
 
     def __init__(
         self,
@@ -75,8 +79,7 @@ class AppRun(ABC):
         cpu_ids = self._node_spec.cpu_ids[0]
         cpus_per_node = len(cpu_ids)
         if not cpu_ids:
-            compute_node = ComputeNode(self._node_spec.node_ids[0], self._node_spec.hostnames[0])
-            cpus_per_node = len(compute_node.cpu_ids)
+            cpus_per_node = len(self.compute_node_cls.cpu_ids)
 
         cpus_per_rank = cpus_per_node // self._ranks_per_node
 

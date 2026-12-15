@@ -13,6 +13,8 @@ class PolarisRun(SubprocessAppRun):
     https://www.open-mpi.org/doc/v3.0/man1/mpiexec.1.php
     """
 
+    compute_node_cls = PolarisNode
+
     def _build_cmdline(self) -> str:
         node_ids = [h for h in self._node_spec.hostnames]
 
@@ -31,9 +33,8 @@ class PolarisRun(SubprocessAppRun):
             # then we take the cpu_id list from the Polaris ComputeNode subclass,
             # assuming the job will have use of all the cpus in nodes assigned to it.
             cpu_ids = self._node_spec.cpu_ids[0]
-            polaris_node = PolarisNode(self._node_spec.node_ids[0], self._node_spec.hostnames[0])
             if not cpu_ids:
-                cpu_ids = polaris_node.cpu_ids
+                cpu_ids = self.compute_node_cls.cpu_ids
 
             cpus_per_rank = self.get_cpus_per_rank()
 
@@ -52,7 +53,7 @@ class PolarisRun(SubprocessAppRun):
                     # same physical core, threads 31 and 63 are on the same physical core)
                     if self._threads_per_core == 2:
                         cpu_bind_list.append(",")
-                        cid = str(cpu_ids[i + cpus_per_rank * irank] + len(polaris_node.cpu_ids))
+                        cid = str(cpu_ids[i + cpus_per_rank * irank] + len(self.compute_node_cls.cpu_ids))
                         cpu_bind_list.append(cid)
             cpu_bind = "".join(cpu_bind_list)
 
