@@ -4,6 +4,7 @@ from balsam.platform.compute_node import AuroraNode
 
 from .app_run import SubprocessAppRun
 
+
 class AuroraRun(SubprocessAppRun):
     """
     https://www.open-mpi.org/doc/v3.0/man1/mpiexec.1.php
