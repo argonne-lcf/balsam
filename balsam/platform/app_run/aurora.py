@@ -137,7 +137,7 @@ class AuroraRun(SubprocessAppRun):
             selected_gpu_hierarchy_type = "COMPOSITE" if "." in gpu_ids[0] else "FLAT"
             if gpu_hierarchy_type != selected_gpu_hierarchy_type:
                 gpu_ids = self._convert_gpu_bindings(gpu_ids)
-                    
+
             envs["ZE_ENABLE_PCI_ID_DEVICE_ORDER"] = "1"
             envs["ZE_AFFINITY_MASK"] = ",".join(map(str, gpu_ids))
 

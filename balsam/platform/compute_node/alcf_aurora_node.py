@@ -19,9 +19,9 @@ class AuroraNode(ComputeNode):
         for gid in range(6):
             for tid in range(2):
                 gpu_ids.append(str(gid) + "." + str(tid))
-    else: # FLAT mode
+    else:  # FLAT mode
         gpu_ids = [str(gid) for gid in range(12)]
-    
+
     @classmethod
     def get_job_nodelist(cls) -> List["AuroraNode"]:
         """
@@ -80,7 +80,7 @@ class AuroraNode(ComputeNode):
             binding_mode = "COMPOSITE" if any("." in str(g) for g in assigned_gpus) else "FLAT"
             if binding_mode == "COMPOSITE":
                 assigned_sockets = [0 if float(gpu) < 3 else 1 for gpu in assigned_gpus]
-            else: # FLAT
+            else:  # FLAT
                 assigned_sockets = [0 if float(gpu) < 6 else 1 for gpu in assigned_gpus]
             num_cpus_per_gpu = num_cpus // num_gpus
             assigned_cpus = []
