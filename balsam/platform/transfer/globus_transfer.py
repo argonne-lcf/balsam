@@ -133,12 +133,10 @@ class GlobusTransferInterface(TransferInterface):
             task_id = submit_sdk(src_endpoint, dest_endpoint, transfer_paths_list)  # type: ignore
         except TransferSubmitError as exc:
             if "ConsentRequired" in eval(exc.args[0]):
-                logger.warn(
-                    f"""Missing required data_access consent for Globus transfer.
+                logger.warn(f"""Missing required data_access consent for Globus transfer.
  Ensure that you have given consent for Balsam to transfer with the required
  endpoints by executing the following command:
-     balsam site globus-login -e {src_endpoint} -e {dest_endpoint}"""
-                )
+     balsam site globus-login -e {src_endpoint} -e {dest_endpoint}""")
             raise
         except GlobusConnectionError as exc:
             raise TransferRetryableError(f"GlobusConnectionError in Transfer task submission: {exc}") from exc

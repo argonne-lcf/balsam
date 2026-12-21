@@ -18,8 +18,7 @@ SUBMIT_QUEUE = "regular"
 RUN_COMMAND = "srun -n 1 --ntasks-per-node 1 --nodes 1 --cpus-per-task 32 python /global/project/projectdirs/m3676/msalim/eig/random-eig.py "
 sched = SlurmScheduler()
 
-sh_template = jinja2.Template(
-    """
+sh_template = jinja2.Template("""
 #!/bin/bash
 #SBATCH --qos=regular
 #SBATCH --reservation=xpcs-batch
@@ -34,8 +33,7 @@ export OMP_NUM_THREADS=32
 echo RUN_DONE: `date --iso-8601=ns`
 cp *.eigs.npy {{ result_dir }}
 echo COPIED_OUTPUT: `date --iso-8601=ns`
-    """.strip()
-)
+    """.strip())
 
 
 def render_jobscript(input_file: Path, run_cmd: str, result_dir: Path) -> str:

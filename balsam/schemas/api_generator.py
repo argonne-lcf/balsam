@@ -12,8 +12,7 @@ from balsam._api.model import BalsamModel
 FieldDict = Dict[str, Any]
 
 env = jinja2.Environment(trim_blocks=True, lstrip_blocks=True)
-header_template = env.from_string(
-    """
+header_template = env.from_string("""
 # This file was auto-generated via {{ generator_name }}
 # [git rev {{git_ref}}]
 # Do *not* make changes to the API by changing this file!
@@ -22,10 +21,8 @@ header_template = env.from_string(
 {{ imp_statement }}
 {% endfor %}
 
-    """
-)
-master_template = env.from_string(
-    """
+    """)
+master_template = env.from_string("""
 class {{model_name}}({{model_base}}):
     _create_model_cls = {{_create_model_cls}}
     _update_model_cls = {{_update_model_cls}}
@@ -197,8 +194,7 @@ class {{manager_name}}({{manager_base}}):
         return {{query_name}}(manager=self).filter(**kwargs)
     {% endif %}
 
-"""
-)
+""")
 
 
 def get_git_hash() -> str:

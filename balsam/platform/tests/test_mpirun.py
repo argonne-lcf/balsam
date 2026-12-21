@@ -88,9 +88,7 @@ x = {0}
 y = c.allreduce(x,MPI.SUM)
 print('reduce ',y)
 time.sleep({1})
-""".format(
-        reduce_val, sleep_sec
-    )
+""".format(reduce_val, sleep_sec)
     script_fn = "temp.py"
     script_output = "temp.txt"
 
@@ -139,9 +137,7 @@ x = {0}
 y = c.allreduce(x,MPI.SUM)
 print('reduce ',y)
 time.sleep({1})
-""".format(
-        reduce_val, sleep_sec
-    )
+""".format(reduce_val, sleep_sec)
     script_fn = "temp.py"
     script_output = "temp.txt"
 
@@ -192,9 +188,7 @@ x = {0}
 y = c.allreduce(x,MPI.SUM)
 print('reduce ',y)
 time.sleep({1})
-""".format(
-        reduce_val, sleep_sec
-    )
+""".format(reduce_val, sleep_sec)
     script_fn = "temp.py"
     script_output = "temp.txt"
 
@@ -245,9 +239,7 @@ x = {0}
 y = c.allreduce(x,MPI.SUM)
 print('reduce ',y)
 time.sleep({1})
-""".format(
-        reduce_val, sleep_sec
-    )
+""".format(reduce_val, sleep_sec)
     script_fn = "temp.py"
     script_output = "temp.txt"
 
