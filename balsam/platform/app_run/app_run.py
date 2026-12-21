@@ -178,8 +178,8 @@ class SubprocessAppRun(AppRun):
             # FLAT tile -> COMPOSITE gpu.tile
             converted = []
             for binding in bindings:
-                tile = int(binding)%2
-                gpu = int(binding)//2
+                tile = int(binding) % 2
+                gpu = int(binding) // 2
                 converted.append(f"{gpu}.{tile}")
             return converted
 
