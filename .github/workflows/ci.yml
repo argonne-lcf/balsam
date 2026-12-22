@@ -19,7 +19,7 @@ jobs:
           python-version: '3.10'
       - name: Install Balsam
         run: |
-          make install-dev
+          make install-lint
           pip freeze
       - name: Lint
         run: make lint
