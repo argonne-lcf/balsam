@@ -54,7 +54,7 @@ class PaginatedTransferItemOut(BaseModel):
 
 
 class TransferItemUpdate(TransferItemBase):
-    state: TransferItemState = Field(None, example="active", description="Status of this transfer item")
+    state: TransferItemState = Field(None, example="active", description="Status of this transfer item")  # type: ignore[assignment]
 
 
 class TransferItemBulkUpdate(TransferItemUpdate):

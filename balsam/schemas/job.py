@@ -185,15 +185,15 @@ class ServerJobCreate(JobBase):
 
 
 class JobUpdate(JobBase):
-    workdir: Path = Field(None, example="test_jobs/test1", description="Job path relative to the site data/ folder")
-    batch_job_id: int = Field(None, example=4, description="ID of most recent BatchJob in which this Job ran")
-    state: JobState = Field(None, example="JOB_FINISHED", description="Job state")
-    state_timestamp: datetime = Field(None, description="Time (UTC) at which Job state change occured")
+    workdir: Path = Field(None, example="test_jobs/test1", description="Job path relative to the site data/ folder")  # type: ignore[assignment]
+    batch_job_id: int = Field(None, example=4, description="ID of most recent BatchJob in which this Job ran")  # type: ignore[assignment]
+    state: JobState = Field(None, example="JOB_FINISHED", description="Job state")  # type: ignore[assignment]
+    state_timestamp: datetime = Field(None, description="Time (UTC) at which Job state change occured")  # type: ignore[assignment]
     state_data: Dict[str, Any] = Field({}, description="Arbitrary associated state change data for logging")
-    pending_file_cleanup: bool = Field(None, description="Whether job remains to have workdir cleaned.")
-    serialized_parameters: str = Field(None, description="Encoded parameters dict", no_descriptor=True)
-    serialized_return_value: str = Field(None, description="Encoded return value", no_descriptor=True)
-    serialized_exception: str = Field(None, description="Encoded wrapped Exception", no_descriptor=True)
+    pending_file_cleanup: bool = Field(None, description="Whether job remains to have workdir cleaned.")  # type: ignore[assignment]
+    serialized_parameters: str = Field(None, description="Encoded parameters dict", no_descriptor=True)  # type: ignore[assignment]
+    serialized_return_value: str = Field(None, description="Encoded return value", no_descriptor=True)  # type: ignore[assignment]
+    serialized_exception: str = Field(None, description="Encoded wrapped Exception", no_descriptor=True)  # type: ignore[assignment]
 
     @validator("serialized_return_value")
     def max_retval_size(cls, v: str) -> str:
@@ -216,7 +216,7 @@ class JobOut(JobBase):
     id: int = Field(..., example=22)
     app_id: int = Field(..., example=3)
     parent_ids: Set[int] = Field(..., example={20, 21})
-    batch_job_id: int = Field(None, example=4)
+    batch_job_id: int = Field(None, example=4)  # type: ignore[assignment]
     last_update: datetime = Field(...)
     state: JobState = Field(..., example="JOB_FINISHED")
     pending_file_cleanup: bool = Field(..., description="Whether job remains to have workdir cleaned.")

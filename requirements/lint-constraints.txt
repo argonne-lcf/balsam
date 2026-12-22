@@ -3,8 +3,9 @@
 # mypy is pinned to 0.971, which parses .pyi stubs with Python 3.6 syntax and
 # fails on the positional-only "/" parameters used by stub packages released
 # after ~2023. These pins freeze the lint environment to package versions from
-# 2023-08-01, except black/isort/flake8 (and their deps), which are pinned to
-# the versions the code is currently formatted with.
+# 2023-08-01, except black/isort/flake8 (and their deps), which are pinned
+# to the versions the code is formatted with, and runtime packages that need
+# newer versions for Python 3.11/3.12.
 #
 # The formatter pins require Python >= 3.10, so this file is for the lint job
 # only; do not use it for the test matrix.
@@ -77,7 +78,7 @@ multiprocessing-logging==0.3.3
 mypy==0.971
 mypy-extensions==1.2.0
 nodeenv==1.8.0
-orjson==3.8.0
+orjson==3.9.3
 packaging==26.4
 passlib==1.7.4
 pathspec==1.1.1
@@ -85,11 +86,11 @@ pkginfo==1.9.6
 platformdirs==3.10.0
 pluggy==1.2.0
 pre-commit==3.3.3
-psutil==5.9.2
-psycopg2==2.9.4
+psutil==5.9.4
+psycopg2==2.9.9
 pycodestyle==2.15.0
 pycparser==2.21
-pydantic==1.9.1
+pydantic==1.10.17
 pyflakes==4.0.3
 pygments==2.15.1
 pyjwt==2.5.0
@@ -103,9 +104,9 @@ python-dotenv==0.21.0
 python-editor==1.0.4
 python-multipart==0.0.5
 pytokens==0.4.1
-pyyaml==6.0
+pyyaml==6.0.1
 pyyaml-env-tag==0.1
-pyzmq==24.0.1
+pyzmq==25.1.1
 readchar==4.0.5
 readme-renderer==40.0
 redis==4.3.4
@@ -115,10 +116,10 @@ rfc3986==2.0.0
 rich==13.5.2
 roundrobin==0.0.4
 secretstorage==3.3.3
-setuptools==68.0.0
+setuptools==80.10.2
 six==1.16.0
 sniffio==1.3.0
-sqlalchemy==1.4.41
+sqlalchemy==1.4.49
 sqlalchemy-stubs==0.4
 starlette==0.19.1
 tblib==1.7.0

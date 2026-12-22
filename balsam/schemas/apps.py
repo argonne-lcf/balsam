@@ -91,10 +91,10 @@ class AppCreate(AppBase):
 
 
 class AppUpdate(AppBase):
-    site_id: int = Field(None, example=3, description="Site id at which this App is registered")
-    name: str = Field(None, example="NWChem7GeomOpt", description="Python AppDef class name")
-    serialized_class: str = Field(None, description="Base64-encoded ApplicationDefinition payload")
-    source_code: str = Field(None, description="App-introspected source code")
+    site_id: int = Field(None, example=3, description="Site id at which this App is registered")  # type: ignore[assignment]
+    name: str = Field(None, example="NWChem7GeomOpt", description="Python AppDef class name")  # type: ignore[assignment]
+    serialized_class: str = Field(None, description="Base64-encoded ApplicationDefinition payload")  # type: ignore[assignment]
+    source_code: str = Field(None, description="App-introspected source code")  # type: ignore[assignment]
 
 
 class AppOut(AppBase):
