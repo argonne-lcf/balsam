@@ -134,7 +134,7 @@ class AuroraRun(SubprocessAppRun):
         # Check the assigned GPU ID list from the first compute node:
         gpu_ids = self._node_spec.gpu_ids[0]
         if gpu_ids:
-            gpu_hierarchy_type = os.environ["ZE_FLAT_DEVICE_HIERARCHY"]
+            gpu_hierarchy_type = os.environ.get("ZE_FLAT_DEVICE_HIERARCHY", "COMPOSITE")
             selected_gpu_hierarchy_type = "COMPOSITE" if "." in gpu_ids[0] else "FLAT"
             if gpu_hierarchy_type != selected_gpu_hierarchy_type:
                 gpu_ids = self._convert_gpu_bindings(gpu_ids)
