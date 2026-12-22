@@ -91,7 +91,7 @@ class AuroraRun(SubprocessAppRun):
                         # same physical core, threads 103 and 207 are on the same physical core)
                         if self._threads_per_core == 2:
                             cpu_bind_list.append(",")
-                            cid = str(cpu_ids[i + cpus_per_rank * irank] + 52*2)
+                            cid = str(cpu_ids[i + cpus_per_rank * irank] + 52 * 2)
                             cpu_bind_list.append(cid)
                 cpu_bind = "".join(cpu_bind_list)
 

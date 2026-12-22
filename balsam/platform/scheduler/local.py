@@ -93,7 +93,7 @@ class LocalProcessScheduler(SchedulerInterface):
             logger.debug(f"SIGTERM process {child.pid}")
             child.terminate()
 
-        (gone, alive) = psutil.wait_procs(processes, timeout=10.0)
+        gone, alive = psutil.wait_procs(processes, timeout=10.0)
         for child in alive:
             pid = child.pid
             try:
