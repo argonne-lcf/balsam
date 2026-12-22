@@ -8,6 +8,8 @@ python-multipart==0.0.5
 gunicorn==20.1.0
 PyJWT==2.5.0
 passlib[bcrypt]==1.7.4
+# passlib 1.7.4 is incompatible with bcrypt>=5 (its self-test hashes a >72-byte secret)
+bcrypt==4.0.1
 alembic==1.8.1
 SQLAlchemy==1.4.41
 aredis==1.1.8
