@@ -272,23 +272,19 @@ class PgCursor:
 
 def create_database(new_dbname: str, host: str, port: int, username: str, password: str, **kwargs: Any) -> None:
     with PgCursor(host, port, username, password, database="", autocommit=True) as cur:
-        cur.execute(
-            f"""
+        cur.execute(f"""
         CREATE DATABASE {new_dbname};
-        """
-        )
+        """)
 
 
 def connections_list(
     host: str, port: int, username: str, password: str, database: str = "balsam", **kwargs: Any
 ) -> List[str]:
     with PgCursor(host, port, username, password) as cur:
-        cur.execute(
-            f"""
+        cur.execute(f"""
         SELECT pid,application_name,usename,state,substr(query, 1, 60) \
         FROM pg_stat_activity WHERE datname = '{database}';
-        """
-        )
+        """)
         conns = cur.fetchall()
         return list(conns)
 
@@ -335,28 +331,24 @@ def pg_add_user(
     new_user: str, new_password: str, host: str, port: int, username: str, password: str, database: str = "balsam"
 ) -> None:
     with PgCursor(host, port, username, password) as cur:
-        cur.execute(
-            f"""
+        cur.execute(f"""
         CREATE ROLE {new_user} WITH LOGIN PASSWORD '{new_password}'; \
         grant all privileges on database {database} to {new_user}; \
         GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO {new_user}; \
         GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO {new_user};
-        """
-        )
+        """)
 
 
 def drop_user(
     deleting_user: str, host: str, port: int, username: str, password: str, database: str = "balsam", **kwargs: Any
 ) -> None:
     with PgCursor(host, port, username, password) as cur:
-        cur.execute(
-            f"""
+        cur.execute(f"""
         REVOKE ALL privileges on all tables in schema public FROM {deleting_user}; \
         REVOKE ALL privileges on all sequences in schema public FROM {deleting_user}; \
         REVOKE ALL privileges on database {database} FROM {deleting_user}; \
         DROP ROLE {deleting_user};
-        """
-        )
+        """)
 
 
 def list_users(host: str, port: int, username: str, password: str, **kwargs: Any) -> List[str]:

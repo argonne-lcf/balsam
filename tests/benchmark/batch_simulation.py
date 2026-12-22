@@ -18,8 +18,7 @@ SUBMIT_QUEUE = "R.WorkExpFacil"
 RUN_COMMAND = "aprun -n 1 -d 64 -cc depth python /projects/WorkExpFacil/msalim/eig/random-eig.py "
 sched = CobaltScheduler()
 
-sh_template = jinja2.Template(
-    """
+sh_template = jinja2.Template("""
 #!/bin/bash
 echo START_RUN: `date --iso-8601=ns`
 cp {{ input_file }} .
@@ -30,8 +29,7 @@ export OMP_NUM_THREADS=64
 echo RUN_DONE: `date --iso-8601=ns`
 cp *.eigs.npy {{ result_dir }}
 echo COPIED_OUTPUT: `date --iso-8601=ns`
-    """.strip()
-)
+    """.strip())
 
 
 def render_jobscript(input_file: Path, run_cmd: str, result_dir: Path) -> str:

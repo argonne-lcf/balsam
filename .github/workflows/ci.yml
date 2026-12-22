@@ -16,10 +16,10 @@ jobs:
       - name: set up python
         uses: actions/setup-python@v4
         with:
-          python-version: 3.9
+          python-version: '3.10'
       - name: Install Balsam
         run: |
-          make install-dev
+          make install-lint
           pip freeze
       - name: Lint
         run: make lint
@@ -51,7 +51,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ['3.8', '3.9', '3.10']
+        python-version: ['3.10', '3.11', '3.12']
     env:
       PYTHON: ${{ matrix.python-version }}
       OS: ubuntu

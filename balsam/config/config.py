@@ -56,7 +56,7 @@ def import_string(dotted_path: str) -> Any:
 
 class ClientSettings(BaseSettings):
     api_root: str
-    client_class: Type[RequestsClient] = Field("balsam.client.BasicAuthRequestsClient")
+    client_class: Type[RequestsClient] = Field("balsam.client.BasicAuthRequestsClient")  # type: ignore[assignment]
     token: Optional[str] = None
     token_expiry: Optional[datetime] = None
     connect_timeout: float = 6.2
@@ -120,7 +120,7 @@ class LoggingConfig(BaseSettings):
 
 
 class SchedulerSettings(BaseSettings):
-    scheduler_class: Type[SchedulerInterface] = Field("balsam.platform.scheduler.CobaltScheduler")
+    scheduler_class: Type[SchedulerInterface] = Field("balsam.platform.scheduler.CobaltScheduler")  # type: ignore[assignment]
     sync_period: int = 60
     allowed_queues: Dict[str, AllowedQueue] = {
         "default": AllowedQueue(max_nodes=4010, max_walltime=24 * 60, max_queued_jobs=20),
@@ -188,9 +188,9 @@ class LauncherSettings(BaseSettings):
     delay_sec: int = 1
     error_tail_num_lines: int = 10
     max_concurrent_mpiruns: int = 1000
-    compute_node: Type[ComputeNode] = Field("balsam.platform.compute_node.ComputeNode")
-    mpi_app_launcher: Type[AppRun] = Field("balsam.platform.app_run.AppRun")
-    local_app_launcher: Type[AppRun] = Field("balsam.platform.app_run.LocalAppRun")
+    compute_node: Type[ComputeNode] = Field("balsam.platform.compute_node.ComputeNode")  # type: ignore[assignment]
+    mpi_app_launcher: Type[AppRun] = Field("balsam.platform.app_run.AppRun")  # type: ignore[assignment]
+    local_app_launcher: Type[AppRun] = Field("balsam.platform.app_run.LocalAppRun")  # type: ignore[assignment]
     mpirun_allows_node_packing: bool = False
     serial_mode_prefetch_per_rank: int = 64
     sort_by: Optional[str] = None

@@ -7,6 +7,11 @@ install-dev:
 	python -m pip install --upgrade wheel pip
 	python -m pip install -r requirements/dev.txt
 
+.PHONY: install-lint
+install-lint:
+	python -m pip install --upgrade wheel pip
+	python -m pip install -r requirements/dev.txt -c requirements/lint-constraints.txt
+
 .PHONY: format
 format:
 	$(isort)

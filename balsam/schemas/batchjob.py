@@ -87,11 +87,11 @@ class BatchJobCreate(BatchJobBase):
 
 
 class BatchJobUpdate(BaseModel):
-    scheduler_id: int = Field(None, example=14192, description="The local HPC scheduler's ID for this batchjob")
-    state: BatchJobState = Field(
+    scheduler_id: int = Field(None, example=14192, description="The local HPC scheduler's ID for this batchjob")  # type: ignore[assignment]
+    state: BatchJobState = Field(  # type: ignore[assignment]
         None, example="queued", description="Status of this batchjob in the local HPC scheduler"
     )
-    status_info: Dict[str, str] = Field(
+    status_info: Dict[str, str] = Field(  # type: ignore[assignment]
         None, example={"error": "User is not a member of project X"}, description="Arbitrary status info"
     )
     start_time: Optional[datetime] = Field(None, description="BatchJob execution start time")

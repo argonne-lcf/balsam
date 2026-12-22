@@ -4,7 +4,7 @@ import subprocess
 import tempfile
 from abc import ABC, abstractmethod
 from pathlib import Path
-from typing import IO, Dict, List, Optional, Union, cast
+from typing import IO, Dict, List, Optional, Type, Union, cast
 
 import psutil  # type: ignore
 
@@ -37,6 +37,10 @@ class AppRun(ABC):
     The API defines the spec of an App invocation and manages
     its lifecycle: start/poll/kill/tail_output, etc...
     """
+
+    # Node class whose cpu_ids describe a full compute node for this launcher.
+    # Platform subclasses override this; the base ComputeNode has no cpu_ids.
+    compute_node_cls: Type[ComputeNode] = ComputeNode
 
     def __init__(
         self,
@@ -75,8 +79,7 @@ class AppRun(ABC):
         cpu_ids = self._node_spec.cpu_ids[0]
         cpus_per_node = len(cpu_ids)
         if not cpu_ids:
-            compute_node = ComputeNode(self._node_spec.node_ids[0], self._node_spec.hostnames[0])
-            cpus_per_node = len(compute_node.cpu_ids)
+            cpus_per_node = len(self.compute_node_cls.cpu_ids)
 
         cpus_per_rank = cpus_per_node // self._ranks_per_node
 
@@ -148,6 +151,38 @@ class SubprocessAppRun(AppRun):
                 self._preamble_cache[self._preamble] = Path(fp.name).resolve()
         return f"source {self._preamble_cache[self._preamble]} && "
 
+    # Aurora specific routine necessary to set affinity in _set_envs() for serial mode
+    @staticmethod
+    def _convert_gpu_bindings(bindings: list[str]) -> list[str]:
+        """Convert Aurora GPU bindings between FLAT and COMPOSITE notation."""
+        if not bindings:
+            return []
+
+        is_composite = ["." in binding for binding in bindings]
+        if any(is_composite) and not all(is_composite):
+            raise ValueError("Cannot mix FLAT and COMPOSITE bindings")
+
+        if all(is_composite):
+            # COMPOSITE gpu.tile -> FLAT tile
+            converted = []
+            for binding in bindings:
+                gpu, tile = map(int, binding.split("."))
+
+                if not 0 <= gpu < 6 or not 0 <= tile < 2:
+                    raise ValueError(f"Invalid COMPOSITE binding: {binding}")
+
+                converted.append(str(2 * gpu + tile))
+
+            return converted
+        else:
+            # FLAT tile -> COMPOSITE gpu.tile
+            converted = []
+            for binding in bindings:
+                tile = int(binding) % 2
+                gpu = int(binding) // 2
+                converted.append(f"{gpu}.{tile}")
+            return converted
+
     def _set_envs(self) -> None:
         envs = os.environ.copy()
         envs.update(self._envs)
@@ -155,6 +190,11 @@ class SubprocessAppRun(AppRun):
         gpu_ids = self._node_spec.gpu_ids[0]
         if gpu_ids:
             envs["ZE_ENABLE_PCI_ID_DEVICE_ORDER"] = "1"
+            if "ZE_FLAT_DEVICE_HIERARCHY" in envs:
+                gpu_hierarchy_type = envs["ZE_FLAT_DEVICE_HIERARCHY"]
+                selected_gpu_hierarchy_type = "COMPOSITE" if "." in gpu_ids[0] else "FLAT"
+                if gpu_hierarchy_type != selected_gpu_hierarchy_type:
+                    gpu_ids = self._convert_gpu_bindings(gpu_ids)
             envs["ZE_AFFINITY_MASK"] = ",".join(map(str, gpu_ids))
             envs["CUDA_DEVICE_ORDER"] = "PCI_BUS_ID"
             envs["CUDA_VISIBLE_DEVICES"] = ",".join(map(str, gpu_ids))
